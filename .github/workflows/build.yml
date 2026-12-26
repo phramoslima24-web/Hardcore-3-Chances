@@ -22,7 +22,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-          cache: gradle
 
       - name: Baixar MDK Forge 26.3-66.1.12
         shell: bash
@@ -39,6 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rm -rf "$MDK_DIR/src"
           cp -a src "$MDK_DIR/src"
           # O MDK oficial traz os scripts Gradle compatíveis com a versão exata do Forge.
           # Atualiza os metadados do template sem substituir build.gradle nem o wrapper.
