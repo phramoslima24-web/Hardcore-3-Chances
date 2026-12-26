@@ -6,4 +6,5 @@ license="MIT"
 modId="hardcore3chances"
 version="1.0.0"
 displayName="Hardcore 3 Chances"
-description='''Sistema de três chances para mundos Hardcore.'''
+authors="Hardcore 3 Chances"
+description='''Sistema de três chances por jogador em mundos Hardcore. Os dados são mantidos no NBT persistente do jogador e processados no servidor.'''

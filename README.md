@@ -1,41 +1,23 @@
-# Hardcore 3 Chances — Minecraft Java 26.3 / Forge 66.1.3
+# Hardcore 3 Chances
 
-Este é um **projeto-fonte inicial**, não um `.jar` compilado.
+Mod para **Minecraft 26.3 + Forge 66.1.12 + Java 25**.
 
-## Regras planejadas
-- Cada jogador começa com 3 chances por mundo.
-- Ao morrer, perde 1 chance e recebe uma mensagem em português.
-- Com chances restantes, deve voltar ao ponto de renascimento válido (cama/âncora); sem ponto válido, ao spawn do mundo.
-- Ao chegar a zero, fica definitivamente fora da partida (modo espectador/bloqueio de retorno).
-- O contador deve ser salvo no mundo e ser individual no multiplayer.
+## Regras implementadas no código
+- Cada jogador recebe 3 chances ao entrar pela primeira vez em um mundo Hardcore.
+- O contador é individual e salvo no NBT persistente do jogador.
+- As duas primeiras mortes são canceladas no servidor; o jogador recupera a vida e retorna ao ponto de renascimento salvo no mesmo mundo/dimensão ou ao spawn geral.
+- A terceira morte é definitiva; em Hardcore, o fluxo vanilla do jogo coloca o jogador em espectador.
+- O contador é copiado no evento de clonagem e jogadores com zero chances voltam em espectador.
+- As regras são processadas no servidor, portanto valem também em multiplayer.
 
-## Como transformar em mod instalável
-1. Baixe o MDK oficial do Forge **26.3-66.1.3**.
-2. Extraia o MDK em uma pasta.
-3. Copie a pasta `src` deste projeto para dentro da pasta do MDK, substituindo apenas os arquivos de exemplo.
-4. Confira o `modid` `hardcore3chances` e a classe principal no MDK.
-5. Compile com `gradlew build` (Windows: `gradlew.bat build`).
-6. O `.jar` será gerado em `build/libs`.
+## Compilação automática
+O workflow `.github/workflows/build.yml` baixa o MDK oficial `26.3-66.1.12`, usa Java 25 e compila com o Gradle Wrapper incluído no MDK. O JAR aparece como artefato na execução do GitHub Actions.
 
-Documentação oficial do processo: https://docs.minecraftforge.net/en/latest/gettingstarted/
+## Limitações importantes desta entrega
+- O retorno usa o ponto de renascimento salvo quando ele pertence à dimensão atual; caso contrário, usa o spawn geral. O comportamento de cama/âncora deve ser validado no jogo nesta versão.
+- O evento de morte cancelado mantém o mesmo jogador vivo e não executa o respawn vanilla nas duas primeiras chances.
+- Este ambiente não conseguiu baixar o MDK nem executar Gradle; portanto, o código ainda precisa passar pelo build do GitHub Actions e por teste em mundo de cópia antes de ser considerado validado.
+- Este mod não corrige por si só o crash `LootModifierManager` do relatório. O crash não aponta o mod como suspeito (`Suspected Mods: NONE`); é uma investigação separada de compatibilidade/inicialização de recursos.
 
-## Importante
-O sistema de morte/renascimento do Hardcore mudou em versões recentes. Este pacote não foi compilado nem testado nesta sessão e, portanto, **não deve ser tratado como um mod pronto**. O MDK oficial fornece os metadados e a configuração Gradle exatos da versão instalada; implemente e teste os eventos de morte, cópia de dados do jogador e posição de renascimento nessa base antes de usar em um mundo importante.
-
-
-## Compilação automática pelo GitHub Actions
-
-O repositório inclui `.github/workflows/build.yml`. Ao enviar (`push`) alterações para
-`main` ou `master`, abrir um pull request ou executar manualmente o workflow,
-o GitHub Actions baixa o MDK Forge `26.3-66.1.3`, coloca a pasta `src` do projeto
-dentro dele e executa `gradlew clean build`.
-
-Para baixar o resultado:
-1. Abra a aba **Actions** do repositório no GitHub.
-2. Entre na execução concluída com sucesso.
-3. Na seção **Artifacts**, baixe `Hardcore3Chances`.
-4. O arquivo `.jar` estará dentro do ZIP do artefato.
-
-**Atenção:** o workflow prepara e compila a estrutura do Forge, mas não implementa
-as regras de três chances. O código-fonte enviado ainda é um ponto de partida;
-a compilação bem-sucedida não significa que as mecânicas estejam prontas.
+## Instalação
+Depois que o GitHub Actions concluir com sucesso, baixe o artefato `Hardcore3Chances-Forge-66.1.12`, extraia o JAR e coloque-o na pasta `mods` do perfil Forge 26.3.
