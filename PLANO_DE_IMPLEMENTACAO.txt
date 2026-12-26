@@ -1,9 +1,0 @@
-IMPLEMENTACAO HARDCORE 3 CHANCES
-
-Versoes-alvo: Minecraft 26.3 / Forge 66.1.12 / Java 25.
-
-Implementado no codigo: inicializacao de 3 chances por jogador, decremento no evento de morte, cancelamento das duas primeiras mortes, retorno ao ponto salvo ou spawn, Game Over na terceira morte, persistencia NBT e modo espectador ao retornar sem chances.
-
-Validacao pendente: build real com MDK 66.1.12 no GitHub Actions; testar singleplayer e multiplayer; confirmar cama/ancora e reentrada apos Game Over; confirmar que nao ocorre duplicacao do decremento.
-
-O erro LootModifierManager do crash report nao foi atribuido ao mod pelo Forge. Nao fazer correcao especulativa no sistema de loot deste mod.

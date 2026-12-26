@@ -1,10 +1,23 @@
 modLoader="javafml"
 loaderVersion="[66,)"
-license="MIT"
+license="All Rights Reserved"
 
 [[mods]]
-modId="hardcore3chances"
+modId="treschances"
 version="1.0.0"
-displayName="Hardcore 3 Chances"
-authors="Hardcore 3 Chances"
-description='''Sistema de três chances por jogador em mundos Hardcore. Os dados são mantidos no NBT persistente do jogador e processados no servidor.'''
+displayName="Tres Chances"
+description="No hardcore, voce tem 3 chances. A terceira morte e definitiva."
+
+[[dependencies.treschances]]
+    modId="forge"
+    mandatory=true
+    versionRange="[66,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.treschances]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.3,26.4)"
+    ordering="NONE"
+    side="BOTH"

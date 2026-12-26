@@ -1,66 +1,19 @@
-name: Build Hardcore 3 Chances
-
-on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
+name: Compilar mod
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar o codigo
-        uses: actions/checkout@v4
-
-      - name: Configurar Java 25
-        uses: actions/setup-java@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
-
-      - name: Baixar MDK Forge 26.3-66.1.12
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/forge-mdk"
-          curl -fL --retry 3 \
-            "https://maven.minecraftforge.net/net/minecraftforge/forge/26.3-66.1.12/forge-26.3-66.1.12-mdk.zip" \
-            -o "$RUNNER_TEMP/forge-mdk.zip"
-          unzip -q "$RUNNER_TEMP/forge-mdk.zip" -d "$RUNNER_TEMP/forge-mdk"
-          echo "MDK_DIR=$RUNNER_TEMP/forge-mdk" >> "$GITHUB_ENV"
-
-      - name: Preparar projeto no MDK
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -rf "$MDK_DIR/src"
-          cp -a src "$MDK_DIR/src"
-          # O MDK oficial traz os scripts Gradle compatíveis com a versão exata do Forge.
-          # Atualiza os metadados do template sem substituir build.gradle nem o wrapper.
-          sed -i \
-            -e 's/^mod_id=.*/mod_id=hardcore3chances/' \
-            -e 's/^mod_name=.*/mod_name=Hardcore 3 Chances/' \
-            -e 's/^mod_group_id=.*/mod_group_id=br.com.hardcore3chances/' \
-            -e 's/^mod_version=.*/mod_version=1.0.0/' \
-            "$MDK_DIR/gradle.properties"
-
-      - name: Compilar mod
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$MDK_DIR"
-          chmod +x ./gradlew
-          ./gradlew --no-daemon clean build
-
-      - name: Publicar JAR
-        uses: actions/upload-artifact@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          name: Hardcore3Chances-Forge-66.1.12
-          path: ${{ env.MDK_DIR }}/build/libs/*.jar
-          if-no-files-found: error
-          retention-days: 14
+          gradle-version: '9.7.1'
+      - run: gradle build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: treschances-jar
+          path: build/libs/*.jar
