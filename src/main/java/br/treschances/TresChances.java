@@ -7,7 +7,6 @@ import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -58,13 +57,7 @@ public final class TresChances {
     }
 
     private static void reviver(ServerPlayer player) {
-        // Os itens caem no local da morte, a não ser que keepInventory esteja ligado.
-        if (!player.level().getGameRules().get(GameRules.KEEP_INVENTORY)) {
-            player.getInventory().dropAll();
-            player.setExperienceLevels(0);
-            player.setExperiencePoints(0);
-        }
-
+        // Itens e XP continuam com o jogador.
         player.setHealth(player.getMaxHealth());
         player.getFoodData().setFoodLevel(20);
         player.getFoodData().setSaturation(5.0F);
