@@ -81,6 +81,5 @@ public final class TresChances {
         vivo.setAirSupply(vivo.getMaxAirSupply());
         vivo.setDeltaMovement(Vec3.ZERO);
         vivo.fallDistance = 0;
-        vivo.invulnerableTime = 60;
     }
 }
