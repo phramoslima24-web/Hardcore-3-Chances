@@ -1,0 +1,11 @@
+1. Criar dado persistente por UUID do jogador: chances = 3.
+2. Inicializar o dado quando o jogador entrar pela primeira vez no mundo.
+3. Na morte, reduzir o contador uma única vez e enviar a mensagem:
+   - 2: "Chance tirada! Você ainda tem 2 chances!"
+   - 1: "Chance tirada! Você ainda tem 1 chance!"
+   - 0: "Suas chances acabaram! Game Over!"
+4. Copiar o dado persistente no evento de clonagem por morte.
+5. Com chances > 0, permitir o retorno e respeitar cama/âncora válidas;
+   sem ponto válido, usar o spawn do mundo.
+6. Com chances = 0, impedir retorno à sobrevivência (espectador).
+7. Testar em mundo novo, morte repetida, reinício do jogo e multiplayer.

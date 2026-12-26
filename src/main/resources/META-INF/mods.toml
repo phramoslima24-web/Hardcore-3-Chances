@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+
+[[mods]]
+modId="hardcore3chances"
+version="1.0.0"
+displayName="Hardcore 3 Chances"
+description='''Sistema de três chances para mundos Hardcore.'''
